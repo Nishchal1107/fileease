@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="FileEase is a simple browser-based toolkit for converting images to PDF, merging and splitting PDFs, compressing images and counting words.">
+<meta name="theme-color" content="#1457d9">
+<title>FileEase — Your Files, Simplified</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1457d9;--blue2:#2f7cf6;--ink:#152238;--muted:#65748b;--line:#e5ebf3;--bg:#f6f8fc;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,Arial,sans-serif}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.nav{max-width:1100px;margin:auto;padding:16px 22px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:800;font-size:23px;letter-spacing:-1px}.logo span{color:var(--blue)}
+.badge{font-size:12px;color:#17633c;background:#e9f8ef;border-radius:99px;padding:7px 11px;font-weight:700}
+.hero{max-width:900px;margin:54px auto 30px;padding:0 22px;text-align:center}
+.eyebrow{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:var(--blue);font-weight:800}
+h1{font-size:clamp(34px,6vw,54px);letter-spacing:-2.5px;margin:12px 0;color:#10213d}
+.hero p{color:var(--muted);font-size:16px;line-height:1.7;max-width:650px;margin:0 auto}
+.grid{max-width:1100px;margin:32px auto 60px;padding:0 22px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 6px 22px #1d35570a;min-height:210px;display:flex;flex-direction:column}
+.icon{width:43px;height:43px;border-radius:13px;background:#edf4ff;color:var(--blue);display:grid;place-items:center;font-size:22px}
+.card h2{font-size:17px;margin:16px 0 7px}.card p{font-size:13px;line-height:1.55;color:var(--muted);margin:0 0 18px}
+button,.btn{border:0;background:var(--blue);color:#fff;padding:11px 15px;border-radius:10px;font-weight:700;cursor:pointer;font-size:13px}
+button:hover,.btn:hover{background:#0d45b5}.card button{margin-top:auto;align-self:flex-start}
+button:disabled{opacity:.45;cursor:not-allowed}
+.panel{display:none;max-width:760px;margin:0 auto 60px;padding:0 22px}.panel.active{display:block}
+.panelbox{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 6px 22px #1d35570a}
+.paneltop{display:flex;justify-content:space-between;align-items:center;gap:12px}.paneltop h2{margin:0;font-size:22px}
+.back{background:#edf2fa;color:#30425d}.drop{border:2px dashed #c9d7eb;border-radius:14px;padding:28px;text-align:center;margin:20px 0;background:#f9fbff}
+.drop strong{display:block;margin-bottom:7px}.drop small{color:var(--muted)}
+input[type=file]{max-width:100%;margin-top:12px}
+input[type=text],textarea{width:100%;border:1px solid #d9e2ef;border-radius:10px;padding:12px;font:inherit}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.status{margin-top:16px;font-size:13px;color:#31506f;line-height:1.6;white-space:pre-wrap}
+.adslot{max-width:728px;min-height:70px;margin:20px auto 34px;border:1px dashed #cbd5e1;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#91a0b5;font-size:11px;letter-spacing:1px}
+footer{text-align:center;padding:28px 20px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);background:#fff}
+.note{background:#fff8e8;border:1px solid #f3dfaa;color:#76551a;padding:12px;border-radius:10px;font-size:12px;line-height:1.55;margin-top:16px}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:540px){.grid{grid-template-columns:1fr}.hero{margin-top:38px}.card{min-height:185px}.panelbox{padding:19px}}
+</style>
+</head>
+<body>
+<header><div class="nav"><div class="logo">File<span>Ease</span></div><div class="badge">Free • No sign-up</div></div></header>
+<section class="hero"><div class="eyebrow">Simple online file tools</div><h1>Your Files, Simplified.</h1><p>Useful document and image tools for students and professionals. Choose a tool, process your file and download the result — right in your browser.</p></section>
+<div class="adslot">ADVERTISEMENT SPACE — ADD NETWORK CODE ONLY AFTER APPROVAL</div>
+<main class="grid" id="tools">
+ <article class="card"><div class="icon">▧</div><h2>JPG to PDF</h2><p>Turn one or more images into a single PDF document.</p><button onclick="openTool('jpg')">Open tool</button></article>
+ <article class="card"><div class="icon">▤</div><h2>Merge PDFs</h2><p>Combine multiple PDF files into one document.</p><button onclick="openTool('merge')">Open tool</button></article>
+ <article class="card"><div class="icon">✂</div><h2>Split PDF</h2><p>Extract selected pages into a new PDF file.</p><button onclick="openTool('split')">Open tool</button></article>
+ <article class="card"><div class="icon">◩</div><h2>Image Compressor</h2><p>Reduce JPG or PNG image size with a quality setting.</p><button onclick="openTool('image')">Open tool</button></article>
+ <article class="card"><div class="icon">Aa</div><h2>Word Counter</h2><p>Count words, characters, sentences and paragraphs.</p><button onclick="openTool('words')">Open tool</button></article>
+ <article class="card"><div class="icon">▣</div><h2>PDF Compressor</h2><p>PDF size reduction is not available in this first version.</p><button onclick="openTool('pdfcompress')">View details</button></article>
+</main>
+<section class="panel" id="panel"><div class="panelbox"><div class="paneltop"><h2 id="toolTitle">Tool</h2><button class="back" onclick="closeTool()">← All tools</button></div><div id="toolBody"></div><div id="status" class="status" aria-live="polite"></div></div></section>
+<footer>© 2026 FileEase. Files are processed locally in your browser where supported. Do not use this demo for confidential documents on shared devices.</footer>
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script>
+const $=s=>document.querySelector(s); let current='';
+function openTool(name){current=name;$('#tools').style.display='none';$('#panel').classList.add('active');$('#status').textContent='';
+const defs={
+jpg:['JPG to PDF',`<p>Select images in the order you want them to appear.</p><div class="drop"><strong>Choose JPG or PNG images</strong><input id="files" type="file" accept="image/jpeg,image/png" multiple></div><button onclick="imagesToPdf()">Convert and download PDF</button>`],
+merge:['Merge PDFs',`<p>Select at least two PDF files. They will be merged in the selected order.</p><div class="drop"><strong>Choose PDF files</strong><input id="files" type="file" accept="application/pdf,.pdf" multiple></div><button onclick="mergePdfs()">Merge and download</button>`],
+split:['Split PDF',`<p>Enter page numbers or ranges, for example <b>1,3,5-7</b>.</p><div class="drop"><strong>Choose one PDF</strong><input id="files" type="file" accept="application/pdf,.pdf"></div><input id="pages" type="text" placeholder="Example: 1,3,5-7"><div class="actions"><button onclick="splitPdf()">Extract pages</button></div>`],
+image:['Image Compressor',`<p>Choose an image and adjust output quality. Output is downloaded as JPG.</p><div class="drop"><strong>Choose an image</strong><input id="files" type="file" accept="image/*"></div><label>Quality: <b id="qv">70%</b></label><input id="quality" type="range" min="20" max="95" value="70" oninput="$('#qv').textContent=this.value+'%'" style="width:100%;margin:12px 0"><button onclick="compressImage()">Compress and download</button>`],
+words:['Word Counter',`<p>Paste or type your text below.</p><textarea id="txt" rows="9" placeholder="Start typing or paste your text here..." oninput="countWords()"></textarea><div id="counts" class="note">Words: 0 · Characters: 0</div>`],
+pdfcompress:['PDF Compressor',`<div class="note">This feature needs a more advanced PDF optimization engine. To keep FileEase free and avoid uploading your documents to an external server, PDF compression is not included in this MVP. We can add it after testing the other tools.</div>`]
+};
+$('#toolTitle').textContent=defs[name][0];$('#toolBody').innerHTML=defs[name][1];window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});}
+function closeTool(){$('#panel').classList.remove('active');$('#tools').style.display='grid';current='';window.scrollTo({top:0,behavior:'smooth'});}
+function status(t){$('#status').textContent=t}
+function download(bytes,name,type='application/pdf'){const blob=new Blob([bytes],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)}
+async function imagesToPdf(){try{const fs=[...($('#files').files||[])];if(!fs.length)return status('Please choose at least one image.');const {PDFDocument}=PDFLib,p=await PDFDocument.create();for(const f of fs){const b=await f.arrayBuffer(),img=f.type==='image/png'?await p.embedPng(b):await p.embedJpg(b),page=p.addPage([img.width,img.height]);page.drawImage(img,{x:0,y:0,width:img.width,height:img.height})}download(await p.save(),'fileease-images.pdf');status('Done! Your PDF download has started.')}catch(e){status('Could not convert these files. Please try standard JPG or PNG images.')}} 
+async function mergePdfs(){try{const fs=[...($('#files').files||[])];if(fs.length<2)return status('Please choose at least two PDF files.');const {PDFDocument}=PDFLib,out=await PDFDocument.create();for(const f of fs){const src=await PDFDocument.load(await f.arrayBuffer()),pages=await out.copyPages(src,src.getPageIndices());pages.forEach(p=>out.addPage(p))}download(await out.save(),'fileease-merged.pdf');status('Done! Your merged PDF download has started.')}catch(e){status('Could not merge the selected PDFs. A file may be password-protected or damaged.')}} 
+async function splitPdf(){try{const f=$('#files').files[0],raw=$('#pages').value.trim();if(!f)return status('Please choose a PDF.');if(!raw)return status('Enter page numbers, for example 1,3,5-7.');const src=await PDFLib.PDFDocument.load(await f.arrayBuffer()),n=src.getPageCount(),ids=new Set();for(const part of raw.split(',')){const m=part.trim().match(/^(\d+)(?:\s*-\s*(\d+))?$/);if(!m)throw Error('format');let a=+m[1],b=+(m[2]||m[1]);if(a<1||b<a||b>n)throw Error('range');for(let i=a;i<=b;i++)ids.add(i-1)}const out=await PDFLib.PDFDocument.create(),pages=await out.copyPages(src,[...ids].sort((a,b)=>a-b));pages.forEach(p=>out.addPage(p));download(await out.save(),'fileease-extracted.pdf');status(`Done! Extracted ${ids.size} page(s).`)}catch(e){status('Please check the page format and make sure the page numbers are within the PDF.')}} 
+async function compressImage(){try{const f=$('#files').files[0];if(!f)return status('Please choose an image.');const img=new Image(),url=URL.createObjectURL(f);img.onload=()=>{const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;c.getContext('2d').drawImage(img,0,0);c.toBlob(blob=>{if(!blob){status('Could not process this image.');return}download(blob,'fileease-compressed.jpg','image/jpeg');status(`Original: ${(f.size/1024).toFixed(1)} KB · Output: ${(blob.size/1024).toFixed(1)} KB`);URL.revokeObjectURL(url)},'image/jpeg',Number($('#quality').value)/100)};img.onerror=()=>status('Could not read this image.');img.src=url}catch(e){status('Could not compress this image.')}} 
+function countWords(){const t=$('#txt').value.trim(),words=t?t.split(/\s+/).length:0,chars=$('#txt').value.length,sentences=t?(t.match(/[.!?]+(?=\s|$)/g)||[]).length:0,paras=t?t.split(/\n\s*\n/).filter(x=>x.trim()).length:0;$('#counts').textContent=`Words: ${words} · Characters: ${chars} · Sentences: ${sentences} · Paragraphs: ${paras}`;}
+</script>
+</body></html>
